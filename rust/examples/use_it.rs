@@ -4,13 +4,13 @@
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_flanger::M427::new();
+    let mut flanger = wbs_flanger::M427::new();
     // a slow, wide sweep
-    fx.set(json!({"rate_hz": 0.1, "depth_ms": 5.0, "feedback_pct": 60.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    flanger.set(json!({"rate_hz": 0.1, "depth_ms": 5.0, "feedback_pct": 60.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("the first notch sweeps {:?} Hz", fx.notch_range_hz());
-    println!("meters: {}", fx.meters());
+    flanger.process(48_000, &mut [&mut left, &mut right]);
+    println!("the first notch sweeps {:?} Hz", flanger.notch_range_hertz());
+    println!("meters: {}", flanger.meters());
     Ok(())
 }
