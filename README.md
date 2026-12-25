@@ -157,21 +157,21 @@ Crate [`wbs-flanger`](https://github.com/WardBeckSystems/M427-Flanger.WBSps.ca/t
 
 | Public item | What it does |
 |---|---|
-| `const DELAY_MS: (f32, f32) = (0.1, 10.0)` | The range of DELAY, ms: the short end of the sweep. |
-| `const DEPTH_MS: (f32, f32) = (0.0, 10.0)` | The range of DEPTH, ms: how much longer the long end is. |
-| `const RATE_HZ: (f32, f32) = (0.02, 10.0)` | The range of RATE, Hz: the speed of the sweep. |
-| `const FEEDBACK_PCT: (f32, f32) = (-95.0, 95.0)` | The range of FEEDBACK, %. |
-| `const MIX_PCT: (f32, f32) = (0.0, 100.0)` | The range of MIX, %: 0 dry, 100 wet. |
-| `const MAX_MS: f32 = 10.0` | The longest delay, ms. |
-| `fn lagrange(mu: f64) -> [f64; 4]` | The four 3rd-order Lagrange weights for reading `mu` (0 … 3) samples after the first of four. |
+| `const DELAY_MILLISECONDS: (f32, f32) = (0.1, 10.0)` | The range of DELAY, milliseconds: the short end of the sweep. |
+| `const DEPTH_MILLISECONDS: (f32, f32) = (0.0, 10.0)` | The range of DEPTH, milliseconds: how much longer the long end is. |
+| `const RATE_HERTZ: (f32, f32) = (0.02, 10.0)` | The range of RATE, hertz: the speed of the sweep. |
+| `const FEEDBACK_PERCENT: (f32, f32) = (-95.0, 95.0)` | The range of FEEDBACK, percent. |
+| `const MIX_PERCENT: (f32, f32) = (0.0, 100.0)` | The range of MIX, percent: 0 dry, 100 wet. |
+| `const LONGEST_MILLISECONDS: f32 = 10.0` | The longest delay, milliseconds. |
+| `fn lagrange(position: f64) -> [f64; 4]` | The four third-order Lagrange weights for reading `position` (0 … 3) samples after the first of four. |
 | `struct M427` | The M427: its controls, the lines, the LFO and the meters. |
-| `fn new() -> M427` (`M427`) | In, DELAY 1 ms, DEPTH 3 ms, RATE 0.25 Hz, FEEDBACK +50 %, MIX 50 %, WIDE in. |
-| `fn range_ms(&self) -> (f32, f32)` (`M427`) | The sweep's range, ms: DELAY … DELAY + DEPTH, at most 10. |
-| `fn notch_range_hz(&self) -> (f32, f32)` (`M427`) | The first notch's range, Hz (MIX 50 %, no feedback): 1 / 2τ at each end. |
+| `fn new() -> M427` (`M427`) | In, DELAY 1 millisecond, DEPTH 3 milliseconds, RATE 0.25 hertz, FEEDBACK +50 percent, MIX 50 percent, WIDE in. |
+| `fn range_milliseconds(&self) -> (f32, f32)` (`M427`) | The sweep's range, milliseconds: DELAY … DELAY + DEPTH, at most 10. |
+| `fn notch_range_hertz(&self) -> (f32, f32)` (`M427`) | The first notch's range, hertz (MIX 50 percent, no feedback): 1 / 2τ at each end. |
 | `fn set_phase(&mut self, turns: f64)` (`M427`) | Sets the LFO's phase (turns). |
-| `fn process(&mut self, sample_rate: u32, chans: &mut [&mut [f32]])` (`M427`) | Flanges `chans` (planar, in place). |
+| `fn process(&mut self, sample_rate: u32, channels: &mut [&mut [f32]])` (`M427`) | Flanges `channels` (planar, in place). |
 | `fn settings(&self) -> Value` (`M427`) | The settings, as the insert grammar has them. |
-| `fn set(&mut self, c: &Map<String, Value>) -> Result<(), String>` (`M427`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
+| `fn set(&mut self, changes: &Map<String, Value>) -> Result<(), String>` (`M427`) | Changes any of the settings, each checked; nothing changes if one is wrong. |
 | `fn meters(&self) -> Value` (`M427`) | The meters: `delay_ms` (now), `lo_ms` / `hi_ms` (the sweep), `notch_lo_hz` / `notch_hi_hz` (the first notch's range), `lamp` (IN). |
 
 Insert id: `M427`, in the list `MODULES` of [`wbs-inserts`](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core/tree/main/inserts). Each one has the same hooks there (`Dsp`): `process`, `settings`, `set`, `meters`. Its meters: `delay_ms`, `lo_ms`, `hi_ms`, `notch_lo_hz`, `notch_hi_hz`, `lamp`.
@@ -203,14 +203,14 @@ The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
 use serde_json::json;
 
 fn main() -> Result<(), String> {
-    let mut fx = wbs_flanger::M427::new();
+    let mut flanger = wbs_flanger::M427::new();
     // a slow, wide sweep
-    fx.set(json!({"rate_hz": 0.1, "depth_ms": 5.0, "feedback_pct": 60.0}).as_object().unwrap())?;
-    // one block of 256 samples at 48 kHz, stereo: one slice for each channel, changed in place
+    flanger.set(json!({"rate_hz": 0.1, "depth_ms": 5.0, "feedback_pct": 60.0}).as_object().unwrap())?;
+    // one block of 256 samples at 48 kilohertz, stereo: one slice for each channel, changed in place
     let (mut left, mut right) = (vec![0.1f32; 256], vec![0.1f32; 256]);
-    fx.process(48_000, &mut [&mut left, &mut right]);
-    println!("the first notch sweeps {:?} Hz", fx.notch_range_hz());
-    println!("meters: {}", fx.meters());
+    flanger.process(48_000, &mut [&mut left, &mut right]);
+    println!("the first notch sweeps {:?} Hz", flanger.notch_range_hertz());
+    println!("meters: {}", flanger.meters());
     Ok(())
 }
 ```
@@ -253,6 +253,17 @@ The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
 node tools/module-test.mjs Flanger.WBSps.ca
 ```
 <!-- /made:test -->
+
+## MIDI 2.0
+
+The draft profile is in [`midi/README.md`](midi/README.md) and `midi/profile.json` (plugin `racks`). The file lists the parameters of all the inserts of this plugin,
+not only of this repository.
+Both files are generated: do not edit them by hand.
+
+## Install
+
+There is no separate install step for the face: the build of the XTM includes it. The DSP (digital signal processing)
+is part of the Audio Tap. To get a new M427, build and install the Audio Tap and the XTM.
 
 ## How it works
 
