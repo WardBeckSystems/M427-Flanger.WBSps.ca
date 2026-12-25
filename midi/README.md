@@ -31,3 +31,5 @@ Profile `7D 00 00 13 01`. Resources: ResourceList, DeviceInfo, State.
 | `racks/m427/pre_gain_db` | number |
 | `racks/m427/rate_hz` | number |
 | `racks/m427/wide` | bool |
+
+A further copy of a rack module is `racks/<module>-<number>/...`, with the same parameters.
