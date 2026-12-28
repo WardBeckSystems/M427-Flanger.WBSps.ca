@@ -30,7 +30,8 @@
       "resources": [
         "ResourceList",
         "DeviceInfo",
-        "State"
+        "State",
+        "X-Blocks"
       ],
       "parameters": [
         {
@@ -116,6 +117,188 @@
         {
           "path": "racks/m427/wide",
           "kind": "bool"
+        }
+      ],
+      "blocks": [
+        {
+          "name": "M427/input",
+          "label": "RECEIVER",
+          "role": "input",
+          "parameters": []
+        },
+        {
+          "name": "M427/rack",
+          "label": "RACK ON",
+          "role": "switch",
+          "parameters": [
+            "racks/m427/on"
+          ]
+        },
+        {
+          "name": "M427/pre",
+          "label": "PRE GAIN AND DRIVE",
+          "role": "gain",
+          "parameters": [
+            "racks/m427/pre_gain_db",
+            "racks/m427/pre_drive"
+          ]
+        },
+        {
+          "name": "M427/in",
+          "label": "IN",
+          "role": "switch",
+          "parameters": [
+            "racks/m427/insert"
+          ]
+        },
+        {
+          "name": "M427/oscillator",
+          "label": "SWEEP OSCILLATOR",
+          "role": "generator",
+          "parameters": [
+            "racks/m427/rate_hz",
+            "racks/m427/wide"
+          ]
+        },
+        {
+          "name": "M427/range",
+          "label": "DELAY RANGE",
+          "role": "control",
+          "parameters": [
+            "racks/m427/delay_ms",
+            "racks/m427/depth_ms"
+          ]
+        },
+        {
+          "name": "M427/write",
+          "label": "INPUT PLUS FEEDBACK",
+          "role": "mixer",
+          "parameters": []
+        },
+        {
+          "name": "M427/line",
+          "label": "DELAY LINE",
+          "role": "delay",
+          "parameters": []
+        },
+        {
+          "name": "M427/read",
+          "label": "FRACTIONAL READ",
+          "role": "processor",
+          "parameters": []
+        },
+        {
+          "name": "M427/feedback",
+          "label": "FEEDBACK",
+          "role": "gain",
+          "parameters": [
+            "racks/m427/feedback_pct"
+          ]
+        },
+        {
+          "name": "M427/mix",
+          "label": "MIX",
+          "role": "mixer",
+          "parameters": [
+            "racks/m427/mix_pct"
+          ]
+        },
+        {
+          "name": "M427/post",
+          "label": "DRIVE OUT AND TRIM",
+          "role": "gain",
+          "parameters": [
+            "racks/m427/out_drive",
+            "racks/m427/out_db"
+          ]
+        },
+        {
+          "name": "M427/output",
+          "label": "FLANGED FLOW",
+          "role": "output",
+          "parameters": []
+        }
+      ],
+      "connections": [
+        {
+          "source": "M427/input",
+          "destination": "M427/rack",
+          "control": false
+        },
+        {
+          "source": "M427/rack",
+          "destination": "M427/pre",
+          "control": false
+        },
+        {
+          "source": "M427/pre",
+          "destination": "M427/in",
+          "control": false
+        },
+        {
+          "source": "M427/in",
+          "destination": "M427/write",
+          "control": false
+        },
+        {
+          "source": "M427/write",
+          "destination": "M427/line",
+          "control": false
+        },
+        {
+          "source": "M427/line",
+          "destination": "M427/read",
+          "control": false
+        },
+        {
+          "source": "M427/read",
+          "destination": "M427/mix",
+          "control": false
+        },
+        {
+          "source": "M427/mix",
+          "destination": "M427/post",
+          "control": false
+        },
+        {
+          "source": "M427/post",
+          "destination": "M427/output",
+          "control": false
+        },
+        {
+          "source": "M427/rack",
+          "destination": "M427/output",
+          "control": false
+        },
+        {
+          "source": "M427/in",
+          "destination": "M427/post",
+          "control": false
+        },
+        {
+          "source": "M427/in",
+          "destination": "M427/mix",
+          "control": false
+        },
+        {
+          "source": "M427/read",
+          "destination": "M427/feedback",
+          "control": false
+        },
+        {
+          "source": "M427/feedback",
+          "destination": "M427/write",
+          "control": false
+        },
+        {
+          "source": "M427/oscillator",
+          "destination": "M427/read",
+          "control": true
+        },
+        {
+          "source": "M427/range",
+          "destination": "M427/read",
+          "control": true
         }
       ]
     }

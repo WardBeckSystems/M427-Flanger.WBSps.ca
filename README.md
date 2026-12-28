@@ -1,5 +1,47 @@
 # M427 Flanger
 
+<!-- made:blocks -->
+## Block diagrams
+
+Solid lines: audio or data. Dotted lines: side chain or control. What each block does: [BLOCKS.md](BLOCKS.md).
+
+### M427 Flanger
+
+```mermaid
+flowchart LR
+    M427__input(["RECEIVER"])
+    M427__rack{{"RACK ON"}}
+    M427__pre[/"PRE GAIN AND DRIVE"\]
+    M427__in{{"IN"}}
+    M427__oscillator(["SWEEP OSCILLATOR"])
+    M427__range[["DELAY RANGE"]]
+    M427__write(("INPUT PLUS FEEDBACK"))
+    M427__line["DELAY LINE"]
+    M427__read["FRACTIONAL READ"]
+    M427__feedback[/"FEEDBACK"\]
+    M427__mix(("MIX"))
+    M427__post[/"DRIVE OUT AND TRIM"\]
+    M427__output(["FLANGED FLOW"])
+    M427__input --> M427__rack
+    M427__rack --> M427__pre
+    M427__pre --> M427__in
+    M427__in --> M427__write
+    M427__write --> M427__line
+    M427__line --> M427__read
+    M427__read --> M427__mix
+    M427__mix --> M427__post
+    M427__post --> M427__output
+    M427__rack --> M427__output
+    M427__in --> M427__post
+    M427__in --> M427__mix
+    M427__read --> M427__feedback
+    M427__feedback --> M427__write
+    M427__oscillator -.-> M427__read
+    M427__range -.-> M427__read
+```
+
+<!-- /made:blocks -->
+
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|

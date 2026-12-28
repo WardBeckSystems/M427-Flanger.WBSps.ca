@@ -1,0 +1,189 @@
+{
+ "format": 1,
+ "devices": [
+  {
+   "device": "M427",
+   "title": "Flanger",
+   "plugin": "racks",
+   "source": [
+    "rust/src/lib.rs"
+   ],
+   "blocks": [
+    {
+     "id": "input",
+     "label": "RECEIVER",
+     "role": "input",
+     "does": "The source flow, 1 to 64 channels, read by the Tap racks worker (apps/racks)"
+    },
+    {
+     "id": "rack",
+     "label": "RACK ON",
+     "role": "switch",
+     "does": "Audio pass-through (host: Audio Tap racks)",
+     "parameters": [
+      "racks/m427/on"
+     ]
+    },
+    {
+     "id": "pre",
+     "label": "PRE GAIN AND DRIVE",
+     "role": "gain",
+     "does": "Host preamp: gain -20 to +40 dB, then soft clip tanh(k x)/tanh(k), k = drive/10 (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m427/pre_gain_db",
+      "racks/m427/pre_drive"
+     ]
+    },
+    {
+     "id": "in",
+     "label": "IN",
+     "role": "switch",
+     "does": "IN out: straight through",
+     "parameters": [
+      "racks/m427/insert"
+     ]
+    },
+    {
+     "id": "oscillator",
+     "label": "SWEEP OSCILLATOR",
+     "role": "generator",
+     "does": "Raised cosine, 0.02 to 10 Hz; WIDE puts every second channel a quarter turn behind",
+     "parameters": [
+      "racks/m427/rate_hz",
+      "racks/m427/wide"
+     ]
+    },
+    {
+     "id": "range",
+     "label": "DELAY RANGE",
+     "role": "control",
+     "does": "DELAY 0.1 to 10 ms up to DELAY + DEPTH (0 to 10 ms), at most 10 ms",
+     "parameters": [
+      "racks/m427/delay_ms",
+      "racks/m427/depth_ms"
+     ]
+    },
+    {
+     "id": "write",
+     "label": "INPUT PLUS FEEDBACK",
+     "role": "mixer",
+     "does": "Sum written into the line"
+    },
+    {
+     "id": "line",
+     "label": "DELAY LINE",
+     "role": "delay",
+     "does": "Ring per channel of 10 ms plus 8 samples"
+    },
+    {
+     "id": "read",
+     "label": "FRACTIONAL READ",
+     "role": "processor",
+     "does": "Third order Lagrange over four samples at the swept delay"
+    },
+    {
+     "id": "feedback",
+     "label": "FEEDBACK",
+     "role": "gain",
+     "does": "-95 to +95 percent of the delayed signal",
+     "parameters": [
+      "racks/m427/feedback_pct"
+     ]
+    },
+    {
+     "id": "mix",
+     "label": "MIX",
+     "role": "mixer",
+     "does": "(1 - MIX) x input + MIX x delayed, 0 to 100 percent",
+     "parameters": [
+      "racks/m427/mix_pct"
+     ]
+    },
+    {
+     "id": "post",
+     "label": "DRIVE OUT AND TRIM",
+     "role": "gain",
+     "does": "Host output stage: soft clip (drive 0 to 100 percent), then -20 to +20 dB (Plugin-Core inserts/src/lib.rs)",
+     "parameters": [
+      "racks/m427/out_drive",
+      "racks/m427/out_db"
+     ]
+    },
+    {
+     "id": "output",
+     "label": "FLANGED FLOW",
+     "role": "output",
+     "does": "The output flow of the module"
+    }
+   ],
+   "connections": [
+    [
+     "input",
+     "rack"
+    ],
+    [
+     "rack",
+     "pre"
+    ],
+    [
+     "pre",
+     "in"
+    ],
+    [
+     "in",
+     "write"
+    ],
+    [
+     "write",
+     "line"
+    ],
+    [
+     "line",
+     "read"
+    ],
+    [
+     "read",
+     "mix"
+    ],
+    [
+     "mix",
+     "post"
+    ],
+    [
+     "post",
+     "output"
+    ],
+    [
+     "rack",
+     "output"
+    ],
+    [
+     "in",
+     "post"
+    ],
+    [
+     "in",
+     "mix"
+    ],
+    [
+     "read",
+     "feedback"
+    ],
+    [
+     "feedback",
+     "write"
+    ],
+    [
+     "oscillator",
+     "read",
+     "control"
+    ],
+    [
+     "range",
+     "read",
+     "control"
+    ]
+   ]
+  }
+ ]
+}
