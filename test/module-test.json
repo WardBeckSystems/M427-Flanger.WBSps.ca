@@ -1,6 +1,6 @@
 {
   "views": [
-    {"view": "reverb", "tab": 3, "minModules": 8, "models": ["M427"]}
+    {"view": "reverb", "tab": "FLANGERS", "minModules": 6, "models": ["M427"]}
   ],
   "rust": {"crates": ["wbs-flanger"]},
   "api": [
