@@ -30,27 +30,27 @@ const PANEL_WIDTH = 55.49, CENTRE = PANEL_WIDTH / 2, LEFT_COLUMN = 15, RIGHT_COL
  */
 /** The M427 panel. Why: the faces are data (src/modules/insert-face.ts). */
 const PANEL: Panel = {
-  w: PANEL_WIDTH, top: 196, bottom: 20,
+  width: PANEL_WIDTH, top: 196, bottom: 20,
   items: [
-    { kind: 'html', key: 'notch', at: [CENTRE, 182], w: 52 },
-    { kind: 'knob', key: 'delay_ms', cap: 'orange', label: 'DELAY', at: [CENTRE, 156], d: 18, barrel: true, min: 0.1, max: 10, log: true, step: 0.01, unit: 'ms', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
-    { kind: 'text', at: [CENTRE, 135], s: 'DELAY ms', size: 2.4 },
-    { kind: 'knob', key: 'depth_ms', cap: 'green', label: 'DEPTH', at: [LEFT_COLUMN, 118], d: 12, min: 0, max: 10, step: 0.05, unit: 'ms', ticks: 5, scale: [[0, '0'], [5, '5'], [10, '10']] },
-    { kind: 'text', at: [LEFT_COLUMN, 104], s: 'DEPTH ms', size: 2 },
-    { kind: 'knob', key: 'rate_hz', cap: 'green', label: 'RATE', at: [RIGHT_COLUMN, 118], d: 12, min: 0.02, max: 10, log: true, step: 0.01, unit: 'Hz', ticks: 5, scale: [[0.02, '.02'], [0.5, '.5'], [10, '10']] },
-    { kind: 'text', at: [RIGHT_COLUMN, 104], s: 'RATE Hz', size: 2 },
-    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [LEFT_COLUMN, 90], d: 12, min: -95, max: 95, step: 1, unit: '%', ticks: 5, scale: [[-95, '-'], [0, '0'], [95, '+']] },
-    { kind: 'text', at: [LEFT_COLUMN, 76], s: 'FEEDBACK', size: 2 },
-    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [RIGHT_COLUMN, 90], d: 12, min: 0, max: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
-    { kind: 'text', at: [RIGHT_COLUMN, 76], s: 'MIX %', size: 2 },
-    { kind: 'push', key: 'wide', label: 'WIDE (lit: the second channel a quarter turn behind)', at: [LEFT_COLUMN, 66], d: 7, colour: 'white' },
-    { kind: 'text', at: [LEFT_COLUMN, 60], s: 'WIDE', size: 2 },
+    { kind: 'html', key: 'notch', at: [CENTRE, 182], width: 52 },
+    { kind: 'knob', key: 'delay_ms', cap: 'orange', label: 'DELAY', at: [CENTRE, 156], diameter: 18, barrel: true, minimum: 0.1, maximum: 10, log: true, step: 0.01, unit: 'ms', ticks: 5, scale: [[0.1, '.1'], [1, '1'], [10, '10']] },
+    { kind: 'text', at: [CENTRE, 135], text: 'DELAY ms', size: 2.4 },
+    { kind: 'knob', key: 'depth_ms', cap: 'green', label: 'DEPTH', at: [LEFT_COLUMN, 118], diameter: 12, minimum: 0, maximum: 10, step: 0.05, unit: 'ms', ticks: 5, scale: [[0, '0'], [5, '5'], [10, '10']] },
+    { kind: 'text', at: [LEFT_COLUMN, 104], text: 'DEPTH ms', size: 2 },
+    { kind: 'knob', key: 'rate_hz', cap: 'green', label: 'RATE', at: [RIGHT_COLUMN, 118], diameter: 12, minimum: 0.02, maximum: 10, log: true, step: 0.01, unit: 'Hz', ticks: 5, scale: [[0.02, '.02'], [0.5, '.5'], [10, '10']] },
+    { kind: 'text', at: [RIGHT_COLUMN, 104], text: 'RATE Hz', size: 2 },
+    { kind: 'knob', key: 'feedback_pct', cap: 'red', label: 'FEEDBACK', at: [LEFT_COLUMN, 90], diameter: 12, minimum: -95, maximum: 95, step: 1, unit: '%', ticks: 5, scale: [[-95, '-'], [0, '0'], [95, '+']] },
+    { kind: 'text', at: [LEFT_COLUMN, 76], text: 'FEEDBACK', size: 2 },
+    { kind: 'knob', key: 'mix_pct', cap: 'white', label: 'MIX', at: [RIGHT_COLUMN, 90], diameter: 12, minimum: 0, maximum: 100, step: 1, unit: '%', ticks: 5, scale: [[0, 'DRY'], [50, '50'], [100, 'WET']] },
+    { kind: 'text', at: [RIGHT_COLUMN, 76], text: 'MIX %', size: 2 },
+    { kind: 'push', key: 'wide', label: 'WIDE (lit: the second channel a quarter turn behind)', at: [LEFT_COLUMN, 66], diameter: 7, colour: 'white' },
+    { kind: 'text', at: [LEFT_COLUMN, 60], text: 'WIDE', size: 2 },
     // A piece of masking tape, as every module of the REVERB rack (user, 2026-12-10: "masking tape on each of these").
-    { kind: 'html', key: 'tape', at: [CENTRE, 50], w: 44 },
+    { kind: 'html', key: 'tape', at: [CENTRE, 50], width: 44 },
     // key, a line, the lamp in a row as on the equaliser (user, 2026-12-14: `button line.... light line the eq`)
     { kind: 'led', label: 'IN', at: [+(CENTRE + 11).toFixed(2), 32], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [+(CENTRE - 6).toFixed(2), 32], to: [+(CENTRE + 11).toFixed(2), 32] },
-    { kind: 'push', key: 'insert', label: 'IN (lit: flanging)', at: [+(CENTRE - 6).toFixed(2), 32], d: 9, colour: 'red' },
+    { kind: 'push', key: 'insert', label: 'IN (lit: flanging)', at: [+(CENTRE - 6).toFixed(2), 32], diameter: 9, colour: 'red' },
     // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's `EQ` / `INS`)
     keyName('FLG', [+(CENTRE - 6).toFixed(2), 32]),
   ],
