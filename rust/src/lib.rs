@@ -40,6 +40,9 @@ pub const FEEDBACK_PERCENT: (f32, f32) = (-95.0, 95.0);
 pub const MIX_PERCENT: (f32, f32) = (0.0, 100.0);
 /// The longest delay, milliseconds. Why: DELAY + DEPTH stops here.
 pub const LONGEST_MILLISECONDS: f32 = 10.0;
+/// The shortest delay that the four samples of the read allow, samples. It counts only below 20 kilohertz: DELAY 0.1
+/// milliseconds is 4.8 samples at 48 kilohertz.
+const SHORTEST_SAMPLES: f64 = 2.0;
 
 /// Why: a flag setting, checked (the insert grammar of Ward-Beck-Plugin-Core).
 fn flag(name: &str, value: &Value) -> Result<bool, String> {
@@ -149,7 +152,9 @@ impl M427 {
                     self.now_milliseconds = milliseconds as f32;
                 }
                 // read τ samples ago: the four samples around it, the Lagrange weights at position 1 + fraction
-                let delay_samples = milliseconds * 1e-3 * rate;
+                // Not less than SHORTEST_SAMPLES: the newest sample in the line is one sample old, so a shorter read would take
+                // the oldest sample of the line for a newer one, and FEEDBACK would then grow without end.
+                let delay_samples = (milliseconds * 1e-3 * rate).max(SHORTEST_SAMPLES);
                 let base = delay_samples.floor() as usize;
                 let fraction = delay_samples - base as f64;
                 let line = &self.lines[channel_index];
@@ -280,5 +285,21 @@ mod tests {
         assert_eq!(module.settings()["delay_ms"], json!(1.0));
         set(&mut module, json!({"delay_ms": 8.0, "depth_ms": 5.0}));
         assert_eq!(module.range_milliseconds(), (8.0, 10.0), "DELAY + DEPTH stops at 10 ms");
+    }
+
+    /// The feedback dies away at every rate, also with the shortest delay at a low rate.
+    #[test]
+    fn the_feedback_dies_away_at_low_rates() {
+        for rate in [8_000, 11_025, 16_000, 22_050, 48_000] {
+            for feedback in [-95.0, 95.0] {
+                let mut flanger = M427::new();
+                let settings = json!({"delay_ms": 0.1, "depth_ms": 10.0, "rate_hz": 0.02, "feedback_pct": feedback, "mix_pct": 100.0});
+                flanger.set(settings.as_object().unwrap()).unwrap();
+                let mut channel: Vec<f32> = (0..rate as usize).map(|sample| if sample < 100 { (sample as f32 * 1.7).sin() } else { 0.0 }).collect();
+                flanger.process(rate, &mut [&mut channel]);
+                let end = channel[rate as usize - 100..].iter().fold(0.0f32, |peak, sample| peak.max(sample.abs()));
+                assert!(end < 0.01, "{rate} hertz, feedback {feedback}: {end}");
+            }
+        }
     }
 }
