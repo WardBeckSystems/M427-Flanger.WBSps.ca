@@ -53,6 +53,66 @@ A flanger for the Ward-Beck XTM and the Ward-Beck Audio Tap: the input mixed wit
 A free number in the M42x range. From the DSP Modules Audit of 2026-12-13 (2026|59), item 3.5
 ([XTM.WBSps.ca#142](https://github.com/WardBeckSystems/XTM.WBSps.ca/issues/142)); it stands in the XTM's REVERB bucket 3 (EFFECTS ▸ REVERB).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M427 Flanger
+
+#### What it is for
+
+The M427 makes the sweeping sound of a jet over a sound. It mixes the sound with a copy that is a few milliseconds late, and moves that time slowly. Use it for promos and music shows.
+
+#### How it works
+
+The Audio Tap runs the M427 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Flanged at the end; the source flow does not change. The late copy removes some tones and leaves others, so the sound has notches. The delay moves between DELAY and DELAY plus DEPTH, at most 10 ms, and the notches move with it.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **RECEIVER** | In the drawer under the bottom screw. Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Flanged, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel. |
+| 2 | **Notch screen** | Shows the range in which the first notch moves, in Hz. |
+| 3 | **DELAY ms** | Sets the shortest delay, from 0.1 to 10 ms. It starts at 1 ms. |
+| 4 | **DEPTH ms** | Sets how much the delay moves, from 0 to 10 ms. It starts at 3 ms. |
+| 5 | **RATE Hz** | Sets the speed of the movement, from 0.02 to 10 Hz. It starts at 0.25 Hz, which is one sweep in 4 s. |
+| 6 | **FEEDBACK** | Sends the late copy back to the start, from −95 to +95 %. It starts at +50 %. The minus side sounds hollow. |
+| 7 | **MIX %** | Sets the balance between the source and the late copy, from DRY to WET. It starts at 50 %, where the effect is strongest. |
+| 8 | **WIDE** | The white key moves the second channel a quarter turn later, so the sweep goes from side to side. It starts in. |
+| 9 | **Masking tape** | A strip to write on. Click it to write, to colour it or to draw on it. |
+| 10 | **IN lamp** | The red lamp lights while the module is in. |
+| 11 | **FLG** | The red key puts the module in or out. It starts in. When it is out, the sound goes straight through. |
+
+#### How to put a slow jet sweep on music
+
+1. Push the bottom screw, pick the source at RECEIVER, then push the screw again.
+2. Push FLG until the IN lamp lights.
+3. Set MIX % to 50.
+4. Turn RATE Hz to .1.
+5. Turn DEPTH ms until the sweep is wide enough.
+6. At an M470W, pick the .Flanged flow at HEADPHONE and push LISTEN.
+
+**Result:** The sweep goes up and down once in 10 s.
+
+#### How to make a hollow, metal sound
+
+1. Turn DEPTH ms to 0.
+2. Turn FEEDBACK to the minus side.
+3. Turn DELAY ms until the tone suits the sound.
+
+**Result:** The sound is hollow and does not move.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The sound does not sweep. | DEPTH ms is at 0, or MIX % is at DRY. | Turn DEPTH ms up, and set MIX % to 50. |
+| The sound rings on one tone. | FEEDBACK is near one of its ends. | Turn FEEDBACK toward 0. |
+| The effect disappears in mono. | WIDE moves left and right at different times. | Push WIDE out. |
+| The face is dark and nothing moves. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

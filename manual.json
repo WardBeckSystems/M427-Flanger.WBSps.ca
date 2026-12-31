@@ -1,0 +1,132 @@
+{
+  "modules": [
+    {
+      "model": "M427",
+      "name": "Flanger",
+      "purpose": "The M427 makes the sweeping sound of a jet over a sound. It mixes the sound with a copy that is a few milliseconds late, and moves that time slowly. Use it for promos and music shows.",
+      "works": "The Audio Tap runs the M427 as an insert on one flow of 1 to 64 channels. The result goes into a new flow, named after the source with .Flanged at the end; the source flow does not change. The late copy removes some tones and leaves others, so the sound has notches. The delay moves between DELAY and DELAY plus DEPTH, at most 10 ms, and the notches move with it.",
+      "controls": [
+        {
+          "name": "RECEIVER",
+          "does": "Selects the flow that the module takes. The drawer also shows the name of the output flow, which ends in .Flanged, and the level bars. The IN bars are above and the OUT bars are below, one bar for each channel.",
+          "where": "In the drawer under the bottom screw"
+        },
+        {
+          "name": "Notch screen",
+          "does": "Shows the range in which the first notch moves, in Hz.",
+          "match": [
+            ".fl-dm"
+          ]
+        },
+        {
+          "name": "DELAY ms",
+          "does": "Sets the shortest delay, from 0.1 to 10 ms. It starts at 1 ms.",
+          "match": [
+            "delay_ms"
+          ]
+        },
+        {
+          "name": "DEPTH ms",
+          "does": "Sets how much the delay moves, from 0 to 10 ms. It starts at 3 ms.",
+          "match": [
+            "depth_ms"
+          ]
+        },
+        {
+          "name": "RATE Hz",
+          "does": "Sets the speed of the movement, from 0.02 to 10 Hz. It starts at 0.25 Hz, which is one sweep in 4 s.",
+          "match": [
+            "rate_hz"
+          ]
+        },
+        {
+          "name": "FEEDBACK",
+          "does": "Sends the late copy back to the start, from −95 to +95 %. It starts at +50 %. The minus side sounds hollow.",
+          "match": [
+            "feedback_pct"
+          ]
+        },
+        {
+          "name": "MIX %",
+          "does": "Sets the balance between the source and the late copy, from DRY to WET. It starts at 50 %, where the effect is strongest.",
+          "match": [
+            "mix_pct"
+          ]
+        },
+        {
+          "name": "WIDE",
+          "does": "The white key moves the second channel a quarter turn later, so the sweep goes from side to side. It starts in.",
+          "match": [
+            "wide"
+          ]
+        },
+        {
+          "name": "Masking tape",
+          "does": "A strip to write on. Click it to write, to colour it or to draw on it.",
+          "match": [
+            ".mtape"
+          ]
+        },
+        {
+          "name": "IN lamp",
+          "does": "The red lamp lights while the module is in.",
+          "match": [
+            "[data-ir-lamp=\"lamp\"]"
+          ]
+        },
+        {
+          "name": "FLG",
+          "does": "The red key puts the module in or out. It starts in. When it is out, the sound goes straight through.",
+          "match": [
+            "insert"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "put a slow jet sweep on music",
+          "steps": [
+            "Push the bottom screw, pick the source at RECEIVER, then push the screw again.",
+            "Push FLG until the IN lamp lights.",
+            "Set MIX % to 50.",
+            "Turn RATE Hz to .1.",
+            "Turn DEPTH ms until the sweep is wide enough.",
+            "At an M470W, pick the .Flanged flow at HEADPHONE and push LISTEN."
+          ],
+          "result": "The sweep goes up and down once in 10 s."
+        },
+        {
+          "title": "make a hollow, metal sound",
+          "steps": [
+            "Turn DEPTH ms to 0.",
+            "Turn FEEDBACK to the minus side.",
+            "Turn DELAY ms until the tone suits the sound."
+          ],
+          "result": "The sound is hollow and does not move."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "The sound does not sweep.",
+          "cause": "DEPTH ms is at 0, or MIX % is at DRY.",
+          "remedy": "Turn DEPTH ms up, and set MIX % to 50."
+        },
+        {
+          "sign": "The sound rings on one tone.",
+          "cause": "FEEDBACK is near one of its ends.",
+          "remedy": "Turn FEEDBACK toward 0."
+        },
+        {
+          "sign": "The effect disappears in mono.",
+          "cause": "WIDE moves left and right at different times.",
+          "remedy": "Push WIDE out."
+        },
+        {
+          "sign": "The face is dark and nothing moves.",
+          "cause": "The Audio Tap does not run on this computer.",
+          "remedy": "Start the Ward-Beck Audio Tap."
+        }
+      ]
+    }
+  ]
+}
