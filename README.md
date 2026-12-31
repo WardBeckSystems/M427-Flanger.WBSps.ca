@@ -138,13 +138,7 @@ Hold the model number M427 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#reverb-3](https://xtm.wbsps.ca/#reverb-3). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw.
-2. PICK the source at RECEIVER.
-3. PUSH the screw again to close it.
-4. SET MIX to 50 for the deepest sweep.
-5. TURN DEPTH for a wider sweep.
-6. TURN RATE to set its speed.
-7. LISTEN to the .Flanged flow at an M470W.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The sweep starts at DELAY and goes up to DELAY + DEPTH, and back, once in each turn of RATE.
